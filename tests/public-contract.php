@@ -31,15 +31,15 @@ foreach (['core', 'sdk', 'sending', 'mailbox', 'management'] as $package) {
     $expect(InstalledVersions::isInstalled('qubrics/' . $package), 'Composer must install qubrics/' . $package);
 }
 
-$expect(Sdk::VERSION === '3.0.0', 'SDK must expose the next major version');
+$expect(Sdk::VERSION === '4.0.0', 'SDK must expose the next major version');
 
 $sending = SendingFactory::createMetaApi('smx_mbx_example');
 $mailbox = MailboxFactory::createMailboxAPIApi('smx_mbx_example');
 $management = ManagementFactory::createMailboxesApi('smx_root_example');
 
 $expect($sending->getConfig()->getHost() === 'https://smtp.qubrics.com/api/v1', 'Sending uses the Qubrics host');
-$expect($mailbox->getConfig()->getHost() === 'https://app.qubrics.com/api/v1', 'Mailbox uses the Qubrics host');
-$expect($management->getConfig()->getHost() === 'https://app.qubrics.com/api/v1', 'Management uses the Qubrics host');
+$expect($mailbox->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'Mailbox uses the Qubrics host');
+$expect($management->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'Management uses the Qubrics host');
 $expect($sending->getConfig()->getAccessToken() === 'smx_mbx_example', 'Sending preserves mailbox authentication');
 $expect($management->getConfig()->getAccessToken() === 'smx_root_example', 'Management preserves root authentication');
 
